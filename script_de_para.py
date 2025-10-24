@@ -35,7 +35,7 @@ for arquivo in glob.glob(os.path.join(pasta_jsons, "*.json")):
     with open(arquivo, "r", encoding="utf-8") as f:
         data = json.load(f)
 
-        for i, item in enumerate(data['accounts'], start=1):
+        for item in data['accounts']:
             transactions = item.get('transactions', [])
             account_data = item.get('account', {})
 
