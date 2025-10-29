@@ -8,29 +8,10 @@ from helper import (
     get_third_party_data,
     clean_cnpj_format,
 )
+from constants import CSV_HEADERS, JSONS_FOLDER_PATH
 
-# Cabeçalho CSV na ordem exigida
-csv_headers = [
-    'PLANO DE CONTAS',
-    'DESCRICAO',
-    'NOME *',
-    'VALOR *',
-    'DATA DE VENCIMENTO',
-    'DATA DE PAGAMENTO',
-    'MÉTODO DE PAGAMENTO',
-    'TIPO DE REGISTRO *',
-    'STATUS',
-    'CENTRO DE CUSTO',
-    'COMPETÊNCIA',
-    'CONTA',
-    'NOME DO TERCEIRO',
-    'CPF/CNPJ DO TERCEIRO'
-]
 
-# Caminho da pasta de JSONs
-pasta_jsons = os.path.join(os.getcwd(), "jsons")
-
-for arquivo in glob.glob(os.path.join(pasta_jsons, "*.json")):
+for arquivo in glob.glob(os.path.join(JSONS_FOLDER_PATH, "*.json")):
     # Abrindo e carregando o conteúdo do arquivo
     with open(arquivo, "r", encoding="utf-8") as f:
         data = json.load(f)
@@ -49,7 +30,7 @@ for arquivo in glob.glob(os.path.join(pasta_jsons, "*.json")):
 
             with open(csv_file_name, 'w', newline='', encoding='utf-8') as outfile:
                 writer = csv.writer(outfile)
-                writer.writerow(csv_headers)
+                writer.writerow(CSV_HEADERS)
 
                 for transaction in transactions:
                     tipo_registro = ''
