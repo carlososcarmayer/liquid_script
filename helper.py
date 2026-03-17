@@ -53,13 +53,15 @@ def get_third_party_data(transaction):
 def extract_third_party_info(transaction, role):
     """Extrai o nome e CPF/CNPJ da parte (payer ou receiver) para uma transação."""
     payment_data = transaction.get('paymentData', {})
-    party = payment_data.get(role, {})
-    name = party.get('name', '')
-    document = party.get('documentNumber', {})
-    if document:
-        document = document.get('value', '')
-    return name, document
-
+    if payment_data:
+        party = payment_data.get(role, {})
+        name = party.get('name', '')
+        document = party.get('documentNumber', {})
+        if document:
+            document = document.get('value', '')
+        return name, document
+    else:
+        return '', ''
 
 def clean_cnpj_format(cnpj: str) -> str:
     """

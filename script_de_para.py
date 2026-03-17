@@ -40,6 +40,11 @@ for arquivo in glob.glob(os.path.join(JSONS_FOLDER_PATH, "*.json")):
                         tipo_registro = 'SAÍDA'
 
                     third_party_name, third_party_doc = get_third_party_data(transaction)
+                    payment_data = transaction.get('paymentData', {})
+                    if payment_data:
+                        payment_method = get_refined_payment_method(
+                            payment_data.get('paymentMethod', ''))
+
                     row = [
                         '',
                         transaction.get('description', ''),
@@ -47,8 +52,7 @@ for arquivo in glob.glob(os.path.join(JSONS_FOLDER_PATH, "*.json")):
                         abs(float(transaction.get('amount', ''))),
                         formatar_data_br_simples(transaction.get('date', '')),
                         formatar_data_br_simples(transaction.get('date', '')),
-                        get_refined_payment_method(
-                            transaction.get('paymentData', {}).get('paymentMethod', '')),
+                        payment_method if payment_data else '',
                         tipo_registro,
                         '',
                         '',
